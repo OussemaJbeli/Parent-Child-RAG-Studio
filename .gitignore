@@ -1,0 +1,21 @@
+# --- Secrets : ne jamais pousser les clés API ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Node / Vite ---
+node_modules/
+dist/
+*.tsbuildinfo
+
+# --- Divers ---
+.DS_Store
+.vscode/
+.idea/
+*.log

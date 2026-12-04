@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Couleurs de l'app : changent selon le thème (data-theme sur <html>) */
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+/* Thème sombre (par défaut) */
+:root {
+  color-scheme: dark;
+  --bg: #0b0a10;
+  --surface: #13121a;
+  --line: #26232f;
+  --soft: rgb(255 255 255 / 0.04);
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --subtle: #6b6878;
+  --accent: #a78bfa;
+  --card-shadow: none;
+}
+
+/* Thème clair */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5fa;
+  --surface: #ffffff;
+  --line: #e4e1ec;
+  --soft: rgb(24 20 40 / 0.04);
+  --fg: #18161f;
+  --muted: #5b5866;
+  --subtle: #9a97a6;
+  --accent: #7c3aed;
+  --card-shadow: 0 1px 2px rgb(24 20 40 / 0.04), 0 8px 24px -12px rgb(24 20 40 / 0.08);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Carte */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+textarea:focus, input:focus { outline: none; }

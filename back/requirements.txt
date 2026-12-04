@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+langchain-core
+langchain-text-splitters
+langchain-google-genai
+numpy
+pypdf
+python-multipart
+opentelemetry-api<1.46  # 1.46 casse la télémétrie de FastAPI (get_logger)
